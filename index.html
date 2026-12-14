@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>كتب معرض الرياض لين باب بيتك</title>
+<title>كتب معرض الرياض إلى باب بيتك</title>
 <meta name="color-scheme" content="light">
 <style>
 :root{--navy:#14263d;--red:#a61d2f;--gold:#f5a524;--bg:#f7f6f3;--line:#e7e4dd;--muted:#6b7280}
@@ -20,6 +20,12 @@ h1 span{display:inline-block;background:var(--red);padding:0 12px 4px;border-rad
 .prices{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:13px}
 .chip b{color:var(--gold)}
+.ptitle{margin-top:14px;font-size:13px;opacity:.8}
+.ptitle+.prices{margin-top:6px}
+.deadline{margin-top:12px;font-size:14px;font-weight:800;color:var(--gold)}
+.f input.bad{border-color:var(--red)}
+.reassure{margin-top:12px;background:#eef8f1;border:1px solid #cfe9d8;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;text-align:center}
+.reassure b{color:#1f8a4c}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
 .card h2{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
 .card h2 .n{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -49,29 +55,31 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:26px 0 0}
 <body>
 <header><div class="wrap">
   <div class="brand"><div class="bars"><i style="height:18px;background:#fff"></i><i style="height:13px;background:var(--red)"></i><i style="height:9px;background:var(--gold)"></i></div>خدمة توصيل كتب المعرض</div>
-  <h1>معرض الرياض للكتاب<br><span>يوصلك لين باب بيتك</span></h1>
-  <p class="lead">اكتب أسماء الكتب اللي تبيها ودار النشر، وحنا نجيبها لك من المعرض.</p>
+  <h1>معرض الرياض للكتاب<br><span>يصلك إلى باب بيتك</span></h1>
+  <p class="lead">لم تتمكن من زيارة المعرض؟ اكتب أسماء الكتب التي تريدها، ونحن نشتريها لك ونوصلها إليك.</p>
+  <p class="ptitle">رسوم الخدمة (لا تشمل سعر الكتب):</p>
   <div class="prices">
-    <div class="chip">داخل الرياض <b>49 ريال</b> شامل التوصيل</div>
-    <div class="chip">خارج الرياض <b>35 ريال</b> + الشحن</div>
-    <div class="chip">كل دار إضافية <b>10 ريال</b></div>
+    <div class="chip">داخل الرياض <b>49 ريالًا</b> شاملة التوصيل</div>
+    <div class="chip">خارج الرياض <b>35 ريالًا</b> + الشحن</div>
+    <div class="chip">كل دار نشر إضافية <b>10 ريالات</b></div>
   </div>
+  <p class="deadline">آخر موعد للطلب: السبت 19 ديسمبر</p>
 </div></header>
 
 <main class="wrap">
   <div class="card">
     <h2><span class="n">١</span>الكتب المطلوبة</h2>
-    <p class="hint">ابدأ تكتب اسم الدار وتطلع لك القائمة. إذا ما تعرف الدار خلّها فاضية.</p>
+    <p class="hint">اكتب اسم الكتاب، واختر دار النشر من القائمة إن كنت تعرفها.</p>
     <div id="rows"></div>
-    <button class="addrow" id="add">+ أضف كتاب ثاني</button>
+    <button class="addrow" id="add">+ إضافة كتاب آخر</button>
   </div>
 
   <div class="card f">
     <h2><span class="n">٢</span>بياناتك</h2>
-    <label for="fName">الاسم</label><input id="fName" autocomplete="name" placeholder="الاسم">
-    <label>التوصيل</label>
+    <label for="fName">الاسم</label><input id="fName" autocomplete="name" enterkeyhint="next" placeholder="اسمك">
+    <label>مكان التوصيل</label>
     <div class="radios"><label><input type="radio" name="zone" value="داخل الرياض" checked>داخل الرياض</label><label><input type="radio" name="zone" value="خارج الرياض">خارج الرياض</label></div>
-    <label for="fCity">المدينة والحي</label><input id="fCity" placeholder="مثال: الرياض – حي النرجس">
+    <label for="fCity">المدينة والحي</label><input id="fCity" autocomplete="address-level2" enterkeyhint="done" placeholder="مثال: الرياض – حي النرجس">
     <label for="fNote">ملاحظات (اختياري)</label><textarea id="fNote" rows="2" placeholder="أي ملاحظة على طلبك"></textarea>
   </div>
 
@@ -79,11 +87,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:26px 0 0}
     <h2><span class="n">٣</span>أرسل طلبك</h2>
     <div class="summary" id="sum"></div>
     <div class="err" id="err"></div>
-    <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg>أرسل الطلب واتساب</a>
-    <p class="note">نشتري الكتب المتوفرة من طلبك، ثم نرسل لك المبلغ المطلوب، وتدفعه قبل التوصيل.</p>
+    <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg>أرسل الطلب عبر واتساب</a>
+    <p class="reassure"><b>لا تدفع شيئًا الآن.</b><br>نشتري الكتب المتوفرة من طلبك، ثم نرسل لك المبلغ المطلوب لتدفعه قبل التوصيل.</p>
   </div>
 
-  <footer>أسعار الكتب حسب سعر الدار في المعرض • آخر موعد للطلب ١٩ ديسمبر<br>للاستفسار واتساب: <span dir="ltr">053 363 5344</span></footer>
+  <footer>أسعار الكتب بحسب سعر دار النشر في المعرض<br>للاستفسار عبر واتساب: <span dir="ltr">053 363 5344</span></footer>
 </main>
 
 <datalist id="pubs"></datalist>
@@ -104,8 +112,8 @@ const save=()=>{try{localStorage.setItem("bf_rows",JSON.stringify(rows))}catch(e
 
 function draw(){
   $("rows").innerHTML=rows.map((r,i)=>`<div class="row">
-    <div class="num">كتاب ${i+1}</div>${rows.length>1?`<button class="del" data-i="${i}">حذف ✕</button>`:""}
-    <input data-i="${i}" data-k="t" placeholder="اسم الكتاب (والمؤلف إذا تعرفه)" value="${esc(r.t)}">
+    <div class="num">الكتاب ${i+1}</div>${rows.length>1?`<button class="del" data-i="${i}">حذف ✕</button>`:""}
+    <input data-i="${i}" data-k="t" placeholder="اسم الكتاب (واسم المؤلف إن أمكن)" value="${esc(r.t)}">
     <input data-i="${i}" data-k="p" list="pubs" placeholder="دار النشر (اختياري)" value="${esc(r.p)}">
     <div class="booth" id="b${i}"></div></div>`).join("");
   rows.forEach((r,i)=>showBooth(i));
@@ -113,28 +121,34 @@ function draw(){
   $("rows").querySelectorAll(".del").forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.i,1);save();draw()});
   sum();
 }
-function showBooth(i){const b=boothMap.get(norm(rows[i].p));$("b"+i).textContent=b?`✓ جناح ${b}`:""}
+function showBooth(i){const b=boothMap.get(norm(rows[i].p));$("b"+i).textContent=b?`✓ الجناح ${b}`:""}
 function filled(){return rows.filter(r=>r.t.trim())}
-function groups(){const g=new Map();filled().forEach(r=>{const k=r.p.trim()||"ما أعرف الدار";if(!g.has(k))g.set(k,[]);g.get(k).push(r.t.trim())});return g}
-const dars=g=>[...g.keys()].filter(k=>k!=="ما أعرف الدار").length;
-function sum(){const n=filled().length,g=groups();$("sum").innerHTML=n?`طلبك: <b>${n}</b> كتاب${dars(g)?` من <b>${dars(g)}</b> دار`:""}`:"اكتب كتاب واحد على الأقل"}
+function groups(){const g=new Map();filled().forEach(r=>{const k=r.p.trim()||"دار النشر غير محددة";if(!g.has(k))g.set(k,[]);g.get(k).push(r.t.trim())});return g}
+const dars=g=>[...g.keys()].filter(k=>k!=="دار النشر غير محددة").length;
+const cnt=(n,[one,two,few,many])=>n===1?one:n===2?two:n<=10?`${n} ${few}`:`${n} ${many}`;
+const books=n=>cnt(n,["كتاب واحد","كتابان","كتب","كتابًا"]);
+const houses=n=>cnt(n,["دار واحدة","دارين","دور","دارًا"]);
+const total=g=>{const n=filled().length,d=dars(g);return books(n)+(d?` من ${houses(d)}`:"")};
+function sum(){const g=groups();$("sum").innerHTML=filled().length?`طلبك: <b>${total(g)}</b>`:"اكتب اسم كتاب واحد على الأقل"}
 
 $("add").onclick=()=>{rows.push({t:"",p:""});save();draw();const ins=$("rows").querySelectorAll('input[data-k="t"]');ins[ins.length-1].focus()};
 
 $("send").onclick=e=>{
-  const err=$("err"),stop=t=>{e.preventDefault();err.textContent=t};
+  const err=$("err"),stop=(t,el)=>{e.preventDefault();err.textContent=t;if(el){el.classList.add("bad");el.focus()}};
   const name=$("fName").value.trim(),city=$("fCity").value.trim(),zone=document.querySelector("input[name=zone]:checked").value;
-  if(!filled().length)return stop("اكتب اسم كتاب واحد على الأقل");
-  if(!name)return stop("اكتب اسمك");
-  if(!city)return stop("اكتب المدينة والحي");
+  if(!filled().length)return stop("فضلًا اكتب اسم كتاب واحد على الأقل",document.querySelector('input[data-k="t"]'));
+  if(!name)return stop("فضلًا اكتب اسمك",$("fName"));
+  if(!city)return stop("فضلًا اكتب المدينة والحي",$("fCity"));
   err.textContent="";
   const g=groups();let n=0;
-  let m=`*طلب جديد - كتب المعرض*\n\nالاسم: ${name}\nالتوصيل: ${zone}\nالمدينة والحي: ${city}\n\n`;
-  g.forEach((list,p)=>{const b=boothMap.get(norm(p));m+=`*${p}*${b?` (جناح ${b})`:""}\n`;list.forEach(t=>{m+=`- ${t}\n`;n++});m+="\n"});
-  m+=`المجموع: ${n} كتاب${dars(g)?` من ${dars(g)} دار`:""}`;
+  let m=`*طلب جديد - كتب المعرض*\n\nالاسم: ${name}\nمكان التوصيل: ${zone}\nالمدينة والحي: ${city}\n\n`;
+  g.forEach((list,p)=>{const b=boothMap.get(norm(p));m+=`*${p}*${b?` (الجناح ${b})`:""}\n`;list.forEach(t=>{m+=`- ${t}\n`;n++});m+="\n"});
+  m+=`المجموع: ${total(g)}`;
   const note=$("fNote").value.trim();if(note)m+=`\nملاحظات: ${note}`;
   e.currentTarget.href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 };
+["fName","fCity"].forEach(id=>$(id).addEventListener("input",()=>$(id).classList.remove("bad")));
+document.addEventListener("input",()=>{$("err").textContent=""});
 draw();
 }
 </script>
